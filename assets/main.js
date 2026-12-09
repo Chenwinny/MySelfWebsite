@@ -1,11 +1,12 @@
-/* chenwinny v5 — banner fit, the 3D helix engine (scroll + direct drag),
-   section reveals. */
+/* chenwinny v5 — banner fit, the 3D helix engine (direct drag as the
+   primary control, plus a SHORT scroll dwell: ~80vh of pinned travel
+   swings one card-step, then releases), section reveals. */
 (function () {
   "use strict";
 
   /* ---------------- Banner: fit AUTOMATION to the black band ---------------- */
   var bannerType = document.querySelector(".banner-type");
-  var fitLine = document.querySelector(".banner-line--fit");
+  var fitLine = document.querySelector(".banner-line--fit .banner-line-in");
   var banner = document.querySelector(".banner");
 
   function fitBanner() {
@@ -113,9 +114,15 @@
 
   function placeCards() {
     cardEls.forEach(function (el, i) {
+      /* Entrance state (entF): each card starts one step ahead in
+         angle and on a 38% wider radius, then settles into its slot
+         as its factor eases to 1. entF is null once the intro is done. */
+      var e = entF ? entF[i] : 1;
+      var ang = i * geo.step + (1 - e) * geo.step;
+      var rr = geo.r * (1 + 0.38 * (1 - e));
       el.style.transform =
-        "rotateY(" + (i * geo.step) + "deg)" +
-        " translateZ(" + geo.r + "px)" +
+        "rotateY(" + ang + "deg)" +
+        " translateZ(" + rr + "px)" +
         " translateY(" + ((MID - i) * geo.rise) + "px)";
     });
     if (scene) scene.style.perspective = geo.persp + "px";
@@ -126,12 +133,42 @@
   }
 
   /* ---------------- Helix state ----------------
-     One rendered value: progress = clamp(scrollProgress + dragDelta).
-     Scroll through the pinned section is the base driver; a direct drag
-     adds dragDelta on top, with momentum and a snap to the nearest card. */
+     One rendered value: progress = clamp(scrollOffset + dragDelta).
+     scrollOffset is the SHORT dwell: scrolling through the pin's extra
+     ~80vh of travel contributes at most ONE card-step of rotation, then
+     the pin releases. A direct drag (momentum + snap) is the primary,
+     full-range driver and composes on top of the dwell offset. */
   var progress = 0;
   var lastRendered = -1;
   var frontIndex = -1;
+
+  /* ---------------- Helix entrance ----------------
+     One-time sweep the first time the helix scrolls into view: cards
+     start one step ahead in angle, on a wider radius, at 15% opacity,
+     then settle into place over ~1.05s (0.7s per card, 0.07s stagger,
+     easeOutCubic). Never repeats; reduced motion never runs the helix
+     engine at all, so the intro is disabled there by construction. */
+  var entF = [0, 0, 0, 0, 0, 0];
+  var introStart = null;
+  var introDone = false;
+
+  function updateIntro(now) {
+    if (introDone || introStart === null) return;
+    var el = (now - introStart) / 1000;
+    var done = true;
+    for (var i = 0; i < N; i++) {
+      var k = (el - i * 0.07) / 0.7;
+      k = Math.min(1, Math.max(0, k));
+      if (k < 1) done = false;
+      entF[i] = 1 - Math.pow(1 - k, 3);
+    }
+    placeCards();
+    if (done) {
+      introDone = true;
+      entF = null;
+      placeCards();
+    }
+  }
 
   var dragDelta = 0;
   var dragging = false;
@@ -172,12 +209,26 @@
       /* Depth cues go on the FACES, never the card: opacity/filter on the
          card itself are grouping properties that force transform-style:
          flat and destroy the two-face leaf. */
-      var op = ((0.30 + 0.70 * Math.pow(dn, 1.15)) * fy).toFixed(3);
-      var fl = d > 0.92 ? "none" : "blur(" + ((1 - dn) * 2.2).toFixed(2) + "px)";
-      faceEls[i][0].style.opacity = op;
-      faceEls[i][1].style.opacity = op;
+      /* Cinematic falloff （渐出）: smoothstep over dn with a gentle power,
+         so cards materialise out of the white and dissolve back into it.
+         Front = 1.0; the far side bottoms out at 0.12, and the plain back
+         face gets an extra fade multiplier (×0.55), so the navy backs
+         never read as solid grey slabs. Blur (to 4.5px) and a slight
+         scale-down (to 0.84) grow with depth to soften distant cards. */
+      var sm = dn * dn * (3 - 2 * dn);                    // smoothstep 0…1
+      var depth = Math.pow(sm, 1.2);                      // 1 front … 0 back
+      var entMul = entF ? (0.15 + 0.85 * entF[i]) : 1;    // entrance fade
+      var opF = (0.12 + 0.88 * depth) * fy * entMul;
+      var opB = opF * 0.55;
+      var blur = Math.pow(1 - dn, 1.6) * 4.5;
+      var fl = blur < 0.05 ? "none" : "blur(" + blur.toFixed(2) + "px)";
+      var sc = 0.84 + 0.16 * Math.pow(dn, 1.3);
+      faceEls[i][0].style.opacity = opF.toFixed(3);
+      faceEls[i][1].style.opacity = opB.toFixed(3);
       faceEls[i][0].style.filter = fl;
       faceEls[i][1].style.filter = fl;
+      faceEls[i][0].style.transform = "scale(" + sc.toFixed(3) + ")";
+      faceEls[i][1].style.transform = "rotateY(180deg) scale(" + sc.toFixed(3) + ")";
       el.style.zIndex = String(Math.round(d * 100) + 100);
       var isFront = Math.abs(phi) < geo.step / 2;
       el.classList.toggle("is-front", isFront);
@@ -188,6 +239,10 @@
     frontIndex = Math.round(t * (N - 1));
   }
 
+  /* The dwell: one card-step of the full range (55°), earned over the
+     pin's extra scroll travel and given back on the way up. */
+  var DWELL = 1 / (N - 1);
+
   function scrollProgress() {
     var rect = pin.getBoundingClientRect();
     var total = pin.offsetHeight - window.innerHeight;
@@ -196,9 +251,10 @@
     return Math.min(1, Math.max(0, p));
   }
 
+  function scrollOffset() { return scrollProgress() * DWELL; }
+
   function effProgress() {
-    var p = scrollProgress() + dragDelta;
-    return Math.min(1, Math.max(0, p));
+    return Math.min(1, Math.max(0, scrollOffset() + dragDelta));
   }
 
   function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
@@ -206,7 +262,7 @@
   /* Snap dragDelta so the effective progress lands exactly on card idx. */
   function startSnap(idx) {
     idx = Math.max(0, Math.min(N - 1, idx));
-    var to = idx / (N - 1) - scrollProgress();
+    var to = idx / (N - 1) - scrollOffset();
     velocity = 0;
     if (Math.abs(to - dragDelta) < 0.0005) { dragDelta = to; snapAnim = null; return; }
     snapAnim = { from: dragDelta, to: to, start: performance.now(), dur: 430 };
@@ -289,15 +345,17 @@
     } else if (!dragging && velocity !== 0) {
       dragDelta += velocity * dt;
       velocity *= Math.exp(-2.3 * dt);
-      var p = scrollProgress() + dragDelta;
+      var p = effProgress();
       if (p <= 0 || p >= 1) velocity = 0;
       if (Math.abs(velocity) < 0.07) {
         velocity = 0;
         startSnap(Math.round(effProgress() * (N - 1)));
       }
     }
+    updateIntro(now);
     var p2 = effProgress();
-    if (Math.abs(p2 - lastRendered) > 0.00005) {
+    var introRunning = introStart !== null && !introDone;
+    if (introRunning || Math.abs(p2 - lastRendered) > 0.00005) {
       progress = p2;
       render(progress);
       lastRendered = progress;
@@ -313,6 +371,21 @@
     placeCards();
     document.body.classList.add("helix-on");
     render(0);
+
+    /* Entrance trigger: fire once, the first time the helix is seen. */
+    if ("IntersectionObserver" in window) {
+      var ioH = new IntersectionObserver(function (entries) {
+        for (var j = 0; j < entries.length; j++) {
+          if (entries[j].isIntersecting && introStart === null) {
+            introStart = performance.now();
+            ioH.disconnect();
+          }
+        }
+      }, { threshold: 0.18 });
+      ioH.observe(pin);
+    } else {
+      introStart = performance.now();
+    }
 
     stage.addEventListener("pointerdown", onPointerDown);
     stage.addEventListener("dragstart", function (e) { e.preventDefault(); });
@@ -347,17 +420,14 @@
     });
 
     if (qaT !== null) {
-      // QA hook: jump the scroll position so screenshots can frame any card.
-      document.documentElement.style.scrollBehavior = "auto";
+      // QA hook: set the drag state directly so screenshots can frame
+      // any card. Screenshots frame the pin at its start, where the
+      // dwell offset is 0, so effective progress equals t exactly.
       var t = Math.min(1, Math.max(0, parseFloat(qaT) || 0));
-      requestAnimationFrame(function () {
-        var total = pin.offsetHeight - window.innerHeight;
-        var pinTop = pin.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo(0, pinTop + t * total);
-        progress = t;
-        render(t);
-        lastRendered = t;
-      });
+      dragDelta = t;
+      progress = t;
+      render(t);
+      lastRendered = t;
     }
 
     requestAnimationFrame(tick);
