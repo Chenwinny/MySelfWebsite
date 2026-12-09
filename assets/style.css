@@ -456,6 +456,43 @@ body.helix-on .helix-fallback { display: none; }
 body:not(.helix-on) .helix-pin { display: none; }
 body:not(.helix-on) .helix-fallback { display: block; }
 
+/* ---------- Live demo strip ---------- */
+.demo-strip {
+  background: var(--field);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+.demo-strip-inner {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 26px 22px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.demo-strip-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: rgba(11, 18, 32, 0.55);
+  flex: none;
+}
+.demo-strip-line {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  flex: 1;
+}
+.demo-strip-link {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--link);
+  flex: none;
+  white-space: nowrap;
+}
+.demo-strip-link:hover { text-decoration: underline; }
+
 /* ---------- Black stats chapter (from v3) ---------- */
 .stats { background: #000; color: var(--field-apple); padding: 120px 22px; }
 .stats-inner { max-width: 1024px; margin: 0 auto; }
@@ -591,6 +628,8 @@ body:not(.helix-on) .helix-fallback { display: block; }
 
 /* ---------- Tablet / mobile ---------- */
 @media (max-width: 834px) {
+  .demo-strip-inner { flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 20px; }
+  .demo-strip-line { font-size: 19px; }
   .stats { padding: 90px 20px; }
   .stats-grid { grid-template-columns: 1fr; gap: 56px; }
   .stat-value { font-size: 60px; }
