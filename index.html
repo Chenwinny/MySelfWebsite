@@ -6,13 +6,16 @@
 <title>chenwinny — Data in. Automation out.</title>
 <meta name="description" content="Excel automation, web scraping, blog deployment and pitch decks, built with Python and delivered ready to use.">
 <script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
 <header class="nav">
   <div class="nav-inner">
-    <a class="nav-brand" href="#top">CHENWINNY</a>
+    <a class="nav-brand" href="#top"><span class="nav-mono">C</span>CHENWINNY</a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#services">Services</a>
       <a href="#numbers">Work</a>
@@ -26,74 +29,93 @@
 
 <main id="top">
 
-  <!-- Hero -->
+  <!-- Hero: marquee + black giant-type banner, on white -->
   <section class="hero">
-    <div class="hero-copy reveal">
-      <p class="eyebrow">chenwinny — freelance data &amp; automation</p>
-      <h1 class="hero-title">Data in.<br>Automation out.</h1>
-      <p class="subline">Excel automation, web scraping, blog deployment and pitch decks, built with Python and delivered ready to use.</p>
-      <p class="link-row">
-        <a class="link-chevron" href="#services">See the services</a>
-        <a class="link-chevron" href="https://chenwinny.gumroad.com/l/free-excel-ppt-template-pack" target="_blank" rel="noopener">Get the free template pack</a>
-      </p>
+    <div class="hero-waves" aria-hidden="true"></div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>CHENWINNY&nbsp;&nbsp;·&nbsp;&nbsp;DATA&nbsp;&nbsp;·&nbsp;&nbsp;AUTOMATION&nbsp;&nbsp;·&nbsp;&nbsp;WEB SERVICES&nbsp;&nbsp;·&nbsp;&nbsp;OPEN FOR FREELANCE&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>CHENWINNY&nbsp;&nbsp;·&nbsp;&nbsp;DATA&nbsp;&nbsp;·&nbsp;&nbsp;AUTOMATION&nbsp;&nbsp;·&nbsp;&nbsp;WEB SERVICES&nbsp;&nbsp;·&nbsp;&nbsp;OPEN FOR FREELANCE&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+      </div>
     </div>
-    <figure class="hero-visual reveal">
-      <img src="assets/img/excel-cover-v2.png" alt="A messy spreadsheet going in, a clean report with a revenue chart and a $1,922.03 total coming out" width="1280" height="769">
-    </figure>
+    <div class="banner">
+      <h1 class="banner-type">
+        <span class="banner-line">DATA<svg class="banner-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C56 34 66 44 100 50 C66 56 56 66 50 100 C44 66 34 56 0 50 C34 44 44 34 50 0 Z"/></svg></span>
+        <span class="banner-line banner-line--fit">AUTOMATION</span>
+      </h1>
+      <p class="banner-sub">Excel automation · Web scraping · Blog deployment · Pitch decks<span class="banner-sub-sep">—</span>built with Python, delivered ready to use.</p>
+    </div>
   </section>
 
-  <!-- Services -->
-  <div id="services">
+  <!-- Helix: six service cards on a rotating 3D cylinder -->
+  <section class="helix-pin" id="services">
+    <div class="helix-stage">
+      <svg class="helix-arcs" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g fill="none" stroke="#0B1220">
+          <circle cx="600" cy="450" r="252" opacity="0.075" stroke-dasharray="1050 534" transform="rotate(-38 600 450)"/>
+          <circle cx="600" cy="450" r="362" opacity="0.06" stroke-dasharray="1500 774" transform="rotate(24 600 450)"/>
+          <circle cx="600" cy="450" r="472" opacity="0.045" stroke-dasharray="1900 1065" transform="rotate(-70 600 450)"/>
+        </g>
+        <g class="helix-arcs-spin" fill="none" stroke="#0B1220">
+          <path d="M 600 88 A 362 362 0 0 1 913 268" opacity="0.13"/>
+          <path d="M 600 812 A 362 362 0 0 1 287 632" opacity="0.13"/>
+        </g>
+      </svg>
+      <p class="helix-label">01 — 06 · SERVICES</p>
+      <p class="helix-hint" aria-hidden="true">Drag to rotate</p>
 
-    <section class="tile tile--white">
-      <div class="tile-copy reveal">
-        <p class="tile-eyebrow">Excel Automation</p>
-        <h2 class="tile-title">Messy spreadsheet in.<br>Clean report out.</h2>
-        <p class="subline">You send the file you rebuild by hand every week. You get back a clean report with live formulas, charts and totals — and the Python script that rebuilds it in minutes.</p>
-        <p class="tile-meta"><span class="price">From $10</span><a class="link-chevron" href="https://www.fiverr.com/zwinchen/automate-your-excel-and-data-tasks-with-python-scripts" target="_blank" rel="noopener">Learn more</a></p>
+      <div class="helix-scene">
+        <div class="helix-group" id="helixGroup">
+          <!-- cards injected by JS (single source: CARD data in main.js) -->
+        </div>
       </div>
-      <figure class="tile-visual reveal">
-        <img src="assets/img/excel-cover-v2.png" alt="Excel automation: messy spreadsheet in, clean report out, $1,922.03" width="1280" height="769" loading="lazy">
-      </figure>
-    </section>
 
-    <section class="tile tile--grey">
-      <div class="tile-copy reveal">
-        <p class="tile-eyebrow">Web Scraping</p>
-        <h2 class="tile-title">Any website in.<br>Clean data out.</h2>
-        <p class="subline">You send the website. You get its prices, products, listings and contacts as a clean CSV and Excel file, duplicates removed — and the scraper, yours to run again.</p>
-        <p class="tile-meta"><span class="price">From $30</span><a class="link-chevron" href="https://www.fiverr.com/zwinchen/scrape-website-data-and-deliver-clean-csv-or-excel-files" target="_blank" rel="noopener">Learn more</a></p>
+    </div>
+  </section>
+
+  <!-- Fallback / no-JS / reduced-motion: the same six cards, stacked -->
+  <section class="helix-fallback" id="services-list" aria-label="Services list">
+    <div class="fallback-inner">
+      <h2 class="section-title">Services</h2>
+      <div class="fallback-grid">
+        <a class="hx-card hx-card--static" href="https://www.fiverr.com/zwinchen/automate-your-excel-and-data-tasks-with-python-scripts" target="_blank" rel="noopener">
+          <span class="hx-top"><span>01 · SERVICE</span><span>FROM $10</span></span>
+          <span class="hx-title">Excel Automation</span>
+          <span class="hx-context">Dashboards, reports and formulas that build themselves.</span>
+          <span class="hx-tag">49 rows in, 44 clean out · $1,922.03</span>
+        </a>
+        <a class="hx-card hx-card--static" href="https://www.fiverr.com/zwinchen/scrape-website-data-and-deliver-clean-csv-or-excel-files" target="_blank" rel="noopener">
+          <span class="hx-top"><span>02 · SERVICE</span><span>FROM $30</span></span>
+          <span class="hx-title">Web Scraping</span>
+          <span class="hx-context">Any website in, a clean dataset out. CSV and Excel, scraper included.</span>
+          <span class="hx-tag">80 books scraped clean · £2,856.67</span>
+        </a>
+        <a class="hx-card hx-card--static" href="https://www.fiverr.com/zwinchen/set-up-your-personal-blog-on-your-vps-with-wordpress-or-halo-and-https" target="_blank" rel="noopener">
+          <span class="hx-top"><span>03 · SERVICE</span><span>FROM $80</span></span>
+          <span class="hx-title">Blog Deployment</span>
+          <span class="hx-context">Your own blog on your own server. WordPress or Halo, HTTPS, hardened.</span>
+          <span class="hx-tag">Live from day one · No platform fees</span>
+        </a>
+        <a class="hx-card hx-card--static" href="https://www.fiverr.com/zwinchen/design-professional-powerpoint-slides-and-pitch-decks" target="_blank" rel="noopener">
+          <span class="hx-top"><span>04 · SERVICE</span><span>FROM $15</span></span>
+          <span class="hx-title">Presentation Design</span>
+          <span class="hx-context">Pitch decks designed from a rough draft. Editable, investor-ready.</span>
+          <span class="hx-tag">From rough draft to investor-ready</span>
+        </a>
+        <a class="hx-card hx-card--static" href="https://chenwinny.gumroad.com/l/free-excel-ppt-template-pack" target="_blank" rel="noopener">
+          <span class="hx-top"><span>05 · RESOURCE</span><span>GUMROAD</span></span>
+          <span class="hx-title">Free Template Pack</span>
+          <span class="hx-context">Free Excel &amp; PPT templates and a working CSV cleaner.</span>
+          <span class="hx-tag">Free download</span>
+        </a>
+        <a class="hx-card hx-card--static" href="https://github.com/Chenwinny/chenwinny-portfolio" target="_blank" rel="noopener">
+          <span class="hx-top"><span>06 · WORK</span><span>GITHUB</span></span>
+          <span class="hx-title">Portfolio &amp; Samples</span>
+          <span class="hx-context">Scripts, templates and samples, open on GitHub.</span>
+          <span class="hx-tag">Open samples</span>
+        </a>
       </div>
-      <figure class="tile-visual reveal">
-        <img src="assets/img/scraping-cover-v2.png" alt="Web scraping: any website in, clean data out, 80 books and £2,856.67 catalogued" width="1280" height="769" loading="lazy">
-      </figure>
-    </section>
-
-    <section class="tile tile--white">
-      <div class="tile-copy reveal">
-        <p class="tile-eyebrow">Blog Deployment</p>
-        <h2 class="tile-title">Your own blog.<br>On your own server.</h2>
-        <p class="subline">You bring a VPS. You get your blog live on it — WordPress or Halo, HTTPS on, server hardened — with the admin account and a written guide handed over to you.</p>
-        <p class="tile-meta"><span class="price">From $80</span><a class="link-chevron" href="https://www.fiverr.com/zwinchen/set-up-your-personal-blog-on-your-vps-with-wordpress-or-halo-and-https" target="_blank" rel="noopener">Learn more</a></p>
-      </div>
-      <figure class="tile-visual reveal">
-        <img src="assets/img/blog-cover.png" alt="A finished personal blog running on its owner's own server" width="1280" height="769" loading="lazy">
-      </figure>
-    </section>
-
-    <section class="tile tile--grey">
-      <div class="tile-copy reveal">
-        <p class="tile-eyebrow">Presentation Design</p>
-        <h2 class="tile-title">A deck that<br>looks funded.</h2>
-        <p class="subline">You send an outline, notes or rough slides. You get a designed deck as a fully editable PowerPoint file, plus a PDF ready to send to investors.</p>
-        <p class="tile-meta"><span class="price">From $15</span><a class="link-chevron" href="https://www.fiverr.com/zwinchen/design-professional-powerpoint-slides-and-pitch-decks" target="_blank" rel="noopener">Learn more</a></p>
-      </div>
-      <figure class="tile-visual reveal">
-        <img src="assets/img/ppt-cover.png" alt="A fanned set of designed pitch deck slides" width="1280" height="769" loading="lazy">
-      </figure>
-    </section>
-
-  </div>
+    </div>
+  </section>
 
   <!-- Numbers -->
   <section class="stats" id="numbers">
