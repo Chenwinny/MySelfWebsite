@@ -27,122 +27,77 @@
 <main id="top">
 
   <!-- Hero -->
-  <section class="hero pp" data-pp>
-    <div class="hero-copy reveal pp-inner">
+  <section class="hero">
+    <div class="hero-copy reveal">
       <p class="eyebrow">chenwinny — freelance data &amp; automation</p>
-      <h1 class="hero-title">
-        <span class="line-mask"><span class="line-inner">Data in.</span></span>
-        <span class="line-mask"><span class="line-inner">Automation out.</span></span>
-      </h1>
+      <h1 class="hero-title">Data in.<br>Automation out.</h1>
       <p class="subline">Excel automation, web scraping, blog deployment and pitch decks, built with Python and delivered ready to use.</p>
       <p class="link-row">
         <a class="link-chevron" href="#services">See the services</a>
         <a class="link-chevron" href="https://chenwinny.gumroad.com/l/free-excel-ppt-template-pack" target="_blank" rel="noopener">Get the free template pack</a>
       </p>
     </div>
-    <figure class="hero-visual reveal pp-inner">
-      <div class="parallax-frame">
-        <img class="parallax-img" src="assets/img/excel-cover-v2.png" alt="A messy spreadsheet going in, a clean report with a revenue chart and a $1,922.03 total coming out" width="1280" height="769">
-      </div>
+    <figure class="hero-visual reveal">
+      <img src="assets/img/excel-cover-v2.png" alt="A messy spreadsheet going in, a clean report with a revenue chart and a $1,922.03 total coming out" width="1280" height="769">
     </figure>
   </section>
 
-  <!-- Services: the flip book -->
-  <section class="book-section" id="services">
-    <div class="book-pinwrap" id="bookPinwrap">
-      <div class="book-head reveal">
-        <p class="eyebrow">Services</p>
-        <h2 class="section-title">
-          <span class="line-mask"><span class="line-inner">Four services.</span></span>
-          <span class="line-mask"><span class="line-inner">Turn the page.</span></span>
-        </h2>
-        <p class="subline book-sub">One spread per service. Click the page, use the arrows — or just keep scrolling.</p>
+  <!-- Services -->
+  <div id="services">
+
+    <section class="tile tile--white">
+      <div class="tile-copy reveal">
+        <p class="tile-eyebrow">Excel Automation</p>
+        <h2 class="tile-title">Messy spreadsheet in.<br>Clean report out.</h2>
+        <p class="subline">You send the file you rebuild by hand every week. You get back a clean report with live formulas, charts and totals — and the Python script that rebuilds it in minutes.</p>
+        <p class="tile-meta"><span class="price">From $10</span><a class="link-chevron" href="https://www.fiverr.com/zwinchen/automate-your-excel-and-data-tasks-with-python-scripts" target="_blank" rel="noopener">Learn more</a></p>
       </div>
+      <figure class="tile-visual reveal">
+        <img src="assets/img/excel-cover-v2.png" alt="Excel automation: messy spreadsheet in, clean report out, $1,922.03" width="1280" height="769" loading="lazy">
+      </figure>
+    </section>
 
-      <div class="book-stage" id="bookStage">
-        <div class="book" id="book" aria-label="Services book. Use the previous and next buttons to turn pages.">
-          <div class="book-base">
-            <div class="bpage bpage--left" id="baseLeft"></div>
-            <div class="bpage bpage--right" id="baseRight"></div>
-            <div class="book-cast book-cast--right" id="castRight" aria-hidden="true"></div>
-            <div class="book-cast book-cast--left" id="castLeft" aria-hidden="true"></div>
-            <div class="book-spine" aria-hidden="true"></div>
-          </div>
-          <div class="leaf" id="leaf" aria-hidden="true">
-            <div class="leaf-face leaf-front" id="leafFront"></div>
-            <div class="leaf-face leaf-back" id="leafBack"></div>
-          </div>
-          <div class="book-sheen" aria-hidden="true"></div>
-          <button class="book-edge book-edge--prev" id="edgePrev" type="button" aria-label="Turn to previous page"></button>
-          <button class="book-edge book-edge--next" id="edgeNext" type="button" aria-label="Turn to next page"></button>
-        </div>
-
-        <div class="book-controls">
-          <button class="book-btn" id="bookPrev" type="button">‹&ensp;Prev</button>
-          <div class="book-dots" id="bookDots" role="tablist" aria-label="Choose a service"></div>
-          <button class="book-btn" id="bookNext" type="button">Next&ensp;›</button>
-        </div>
-        <p class="book-count" aria-hidden="true"><span id="bookCur">01</span> — 04</p>
+    <section class="tile tile--grey">
+      <div class="tile-copy reveal">
+        <p class="tile-eyebrow">Web Scraping</p>
+        <h2 class="tile-title">Any website in.<br>Clean data out.</h2>
+        <p class="subline">You send the website. You get its prices, products, listings and contacts as a clean CSV and Excel file, duplicates removed — and the scraper, yours to run again.</p>
+        <p class="tile-meta"><span class="price">From $30</span><a class="link-chevron" href="https://www.fiverr.com/zwinchen/scrape-website-data-and-deliver-clean-csv-or-excel-files" target="_blank" rel="noopener">Learn more</a></p>
       </div>
-    </div>
+      <figure class="tile-visual reveal">
+        <img src="assets/img/scraping-cover-v2.png" alt="Web scraping: any website in, clean data out, 80 books and £2,856.67 catalogued" width="1280" height="769" loading="lazy">
+      </figure>
+    </section>
 
-    <!-- Fallback: no JS or reduced motion — plain stacked spreads -->
-    <div class="book-fallback" id="bookFallback">
+    <section class="tile tile--white">
+      <div class="tile-copy reveal">
+        <p class="tile-eyebrow">Blog Deployment</p>
+        <h2 class="tile-title">Your own blog.<br>On your own server.</h2>
+        <p class="subline">You bring a VPS. You get your blog live on it — WordPress or Halo, HTTPS on, server hardened — with the admin account and a written guide handed over to you.</p>
+        <p class="tile-meta"><span class="price">From $80</span><a class="link-chevron" href="https://www.fiverr.com/zwinchen/set-up-your-personal-blog-on-your-vps-with-wordpress-or-halo-and-https" target="_blank" rel="noopener">Learn more</a></p>
+      </div>
+      <figure class="tile-visual reveal">
+        <img src="assets/img/blog-cover.png" alt="A finished personal blog running on its owner's own server" width="1280" height="769" loading="lazy">
+      </figure>
+    </section>
 
-      <section class="tile tile--white">
-        <div class="tile-copy">
-          <p class="tile-eyebrow">Excel Automation</p>
-          <h3 class="tile-title">Messy spreadsheet in.<br>Clean report out.</h3>
-          <p class="subline">You send the file you rebuild by hand every week. You get back a clean report with live formulas, charts and totals — and the Python script that rebuilds it in minutes.</p>
-          <p class="tile-meta"><span class="price">From $10</span><a class="link-chevron" href="https://www.fiverr.com/zwinchen/automate-your-excel-and-data-tasks-with-python-scripts" target="_blank" rel="noopener">Learn more</a></p>
-        </div>
-        <figure class="tile-visual">
-          <img src="assets/img/excel-cover-v2.png" alt="Excel automation: messy spreadsheet in, clean report out, $1,922.03" width="1280" height="769" loading="lazy">
-        </figure>
-      </section>
+    <section class="tile tile--grey">
+      <div class="tile-copy reveal">
+        <p class="tile-eyebrow">Presentation Design</p>
+        <h2 class="tile-title">A deck that<br>looks funded.</h2>
+        <p class="subline">You send an outline, notes or rough slides. You get a designed deck as a fully editable PowerPoint file, plus a PDF ready to send to investors.</p>
+        <p class="tile-meta"><span class="price">From $15</span><a class="link-chevron" href="https://www.fiverr.com/zwinchen/design-professional-powerpoint-slides-and-pitch-decks" target="_blank" rel="noopener">Learn more</a></p>
+      </div>
+      <figure class="tile-visual reveal">
+        <img src="assets/img/ppt-cover.png" alt="A fanned set of designed pitch deck slides" width="1280" height="769" loading="lazy">
+      </figure>
+    </section>
 
-      <section class="tile tile--grey">
-        <div class="tile-copy">
-          <p class="tile-eyebrow">Web Scraping</p>
-          <h3 class="tile-title">Any website in.<br>Clean data out.</h3>
-          <p class="subline">You send the website. You get its prices, products, listings and contacts as a clean CSV and Excel file, duplicates removed — and the scraper, yours to run again.</p>
-          <p class="tile-meta"><span class="price">From $30</span><a class="link-chevron" href="https://www.fiverr.com/zwinchen/scrape-website-data-and-deliver-clean-csv-or-excel-files" target="_blank" rel="noopener">Learn more</a></p>
-        </div>
-        <figure class="tile-visual">
-          <img src="assets/img/scraping-cover-v2.png" alt="Web scraping: any website in, clean data out, 80 books and £2,856.67 catalogued" width="1280" height="769" loading="lazy">
-        </figure>
-      </section>
-
-      <section class="tile tile--white">
-        <div class="tile-copy">
-          <p class="tile-eyebrow">Blog Deployment</p>
-          <h3 class="tile-title">Your own blog.<br>On your own server.</h3>
-          <p class="subline">You bring a VPS. You get your blog live on it — WordPress or Halo, HTTPS on, server hardened — with the admin account and a written guide handed over to you.</p>
-          <p class="tile-meta"><span class="price">From $80</span><a class="link-chevron" href="https://www.fiverr.com/zwinchen/set-up-your-personal-blog-on-your-vps-with-wordpress-or-halo-and-https" target="_blank" rel="noopener">Learn more</a></p>
-        </div>
-        <figure class="tile-visual">
-          <img src="assets/img/blog-cover.png" alt="A finished personal blog running on its owner's own server" width="1280" height="769" loading="lazy">
-        </figure>
-      </section>
-
-      <section class="tile tile--grey">
-        <div class="tile-copy">
-          <p class="tile-eyebrow">Presentation Design</p>
-          <h3 class="tile-title">A deck that<br>looks funded.</h3>
-          <p class="subline">You send an outline, notes or rough slides. You get a designed deck as a fully editable PowerPoint file, plus a PDF ready to send to investors.</p>
-          <p class="tile-meta"><span class="price">From $15</span><a class="link-chevron" href="https://www.fiverr.com/zwinchen/design-professional-powerpoint-slides-and-pitch-decks" target="_blank" rel="noopener">Learn more</a></p>
-        </div>
-        <figure class="tile-visual">
-          <img src="assets/img/ppt-cover.png" alt="A fanned set of designed pitch deck slides" width="1280" height="769" loading="lazy">
-        </figure>
-      </section>
-
-    </div>
-  </section>
+  </div>
 
   <!-- Numbers -->
-  <section class="stats pp" id="numbers" data-pp>
-    <div class="stats-inner pp-inner" data-pp-dim>
+  <section class="stats" id="numbers">
+    <div class="stats-inner">
       <p class="stats-eyebrow reveal">By the numbers</p>
       <div class="stats-grid">
         <div class="stat reveal">
@@ -162,8 +117,8 @@
   </section>
 
   <!-- Process -->
-  <section class="process pp" id="process" data-pp>
-    <div class="process-inner pp-inner" data-pp-dim>
+  <section class="process" id="process">
+    <div class="process-inner">
       <h2 class="section-title reveal">How it works</h2>
       <div class="process-grid">
         <div class="step reveal">
@@ -186,8 +141,8 @@
   </section>
 
   <!-- About -->
-  <section class="about pp" id="about" data-pp>
-    <div class="about-inner reveal pp-inner">
+  <section class="about" id="about">
+    <div class="about-inner reveal">
       <h2 class="section-title">Hi, I'm ChenW.</h2>
       <p class="subline">I turn repetitive manual work into scripts that run themselves.</p>
       <p class="about-status"><span class="status-dot" aria-hidden="true"></span>Open for new projects</p>
@@ -195,8 +150,8 @@
   </section>
 
   <!-- Contact -->
-  <section class="contact pp" id="contact" data-pp>
-    <div class="contact-inner reveal pp-inner">
+  <section class="contact" id="contact">
+    <div class="contact-inner reveal">
       <h2 class="contact-title">Have a repetitive task?</h2>
       <p class="subline">Send it over. If a script can do it, you will never do it by hand again.</p>
       <p class="contact-actions">
@@ -242,8 +197,6 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="assets/main.js"></script>
 </body>
 </html>
