@@ -427,6 +427,42 @@ a:hover { text-decoration: underline; }
   white-space: nowrap;
 }
 
+/* Open source Grok tools, up front during Grok for Builders review.
+   Revert with the section in index.html once the application succeeds. */
+.grok-open { background: var(--field); padding: 84px 22px 20px; }
+.grok-open-inner { max-width: 1024px; margin: 0 auto; }
+.grok-open-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--blue);
+  text-align: center;
+}
+.grok-open-title { margin-top: 16px; }
+.grok-open-sub {
+  margin: 18px auto 0;
+  max-width: 640px;
+  text-align: center;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--grey);
+}
+.grok-open-grid {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+.grok-card { min-height: 268px; border-color: rgba(46, 124, 246, 0.45); }
+.grok-card .hx-title { font-size: 36px; }
+.grok-card .hx-context { font-size: 16px; }
+.grok-card:hover { border-color: var(--blue); }
+@media (max-width: 720px) {
+  .grok-open { padding-top: 56px; }
+  .grok-open-grid { grid-template-columns: 1fr; }
+  .grok-open-title { font-size: 36px; }
+}
+
 /* Fallback list (no-JS / reduced motion / pre-init) */
 .helix-fallback { display: none; background: var(--field); padding: 100px 22px; }
 .fallback-inner { max-width: 1024px; margin: 0 auto; }
