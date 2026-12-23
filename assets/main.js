@@ -30,7 +30,7 @@
 
   /* ---------------- Helix data ---------------- */
   var CARDS = [
-    { n: "01", kind: "SERVICE", meta: "FROM $10",
+    { n: "01", kind: "SERVICE", meta: "FROM $5",
       title: "Excel Automation",
       context: "Dashboards, reports and formulas that build themselves.",
       tag: "49 rows in, 44 clean out · $1,922.03",
@@ -40,12 +40,12 @@
       context: "Any website in, a clean dataset out. CSV and Excel, scraper included.",
       tag: "80 books scraped clean · £2,856.67",
       href: "https://www.fiverr.com/zwinchen/scrape-website-data-and-deliver-clean-csv-or-excel-files" },
-    { n: "03", kind: "SERVICE", meta: "FROM $80",
+    { n: "03", kind: "SERVICE", meta: "FROM $10",
       title: "Blog Deployment",
       context: "Your own blog on your own server. WordPress or Halo, HTTPS, hardened.",
       tag: "Live from day one · No platform fees",
-      href: "https://www.fiverr.com/zwinchen/set-up-your-personal-blog-on-your-vps-with-wordpress-or-halo-and-https" },
-    { n: "04", kind: "SERVICE", meta: "FROM $15",
+      href: "https://www.fiverr.com/zwinchen/install-wordpress-blog-on-your-vps-with-https-and-domain-setup" },
+    { n: "04", kind: "SERVICE", meta: "FROM $5",
       title: "Presentation Design",
       context: "Pitch decks designed from a rough draft. Editable, investor-ready.",
       tag: "From rough draft to investor-ready",
